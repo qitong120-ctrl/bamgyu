@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F7EFE6" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="杋嘻布料库" />
+  <title>杋嘻布料库 · 材质盘点与选布小桌</title>
+  <link id="appleTouchIconLink" rel="apple-touch-icon" sizes="180x180" href="" />
+  <link id="manifestLink" rel="manifest" href="" />
+  <style>
+    :root {
+      --cream: #FDF8F2;
+      --oat: #F4EAE0;
+      --oat-deep: #E8D8C8;
+      --chestnut: #3E2F26;
+      --chestnut-soft: #7A6557;
+      --blush: #E97E8C;
+      --blush-hover: #DC6A79;
+      --blush-soft: #FCECEF;
+      --peach: #FFE5D9;
+      --ink: #171412;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background:
+        radial-gradient(circle at 12% 8%, #FFE9DF 0%, transparent 36%),
+        radial-gradient(circle at 88% 14%, #FCEEF2 0%, transparent 40%),
+        var(--cream);
+      color: var(--chestnut);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Hidden file inputs strictly off-screen so nothing ever leaks into page flow */
+    .sr-file-input {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+      clip: rect(0 0 0 0);
+    }
+
+    .app-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: calc(14px + var(--safe-top)) 16px calc(94px + var(--safe-bottom));
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(255, 252, 248, 0.94);
+      backdrop-filter: blur(12px);
+      border: 2px solid var(--oat-deep);
+      border-radius: 26px;
+      padding: 12px 16px;
+      box-shadow: 0 8px 24px rgba(62, 47, 38, 0.06);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      border: 2px solid var(--ink);
+      overflow: hidden;
+      background: var(--peach);
+      flex-shrink: 0;
+      box-shadow: 0 3px 0 var(--ink);
+    }
+
+    .brand-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--chestnut-soft);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1.5px solid var(--oat-deep);
+      background: #fff;
+      color: var(--chestnut);
+      border-radius: 16px;
+      padding: 9px 13px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-primary {
+      background: var(--blush);
+      border-color: var(--blush);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(233, 126, 140, 0.32);
+    }
+
+    .btn-primary:hover {
+      background: var(--blush-hover);
+    }
+
+    .btn-soft {
+      background: var(--blush-soft);
+      border-color: rgba(233, 126, 140, 0.35);
+      color: var(--chestnut);
+    }
+
+    .btn-danger {
+      background: #fff5f5;
+      border-color: #f5c2c7;
+      color: #b42318;
+    }
+
+    .btn-danger-solid {
+      background: #c92a2a;
+      border-color: #c92a2a;
+      color: #fff;
+    }
+
+    .filter-wrap {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+    }
+    .filter-wrap::-webkit-scrollbar { display: none; }
+
+    .chip {
+      flex-shrink: 0;
+      border: 1.5px solid var(--oat-deep);
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--chestnut-soft);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip.active {
+      background: var(--chestnut);
+      border-color: var(--chestnut);
+      color: #fff;
+    }
+
+    .grid-main {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .grid-main {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .desk-desktop {
+        display: none;
+      }
+    }
+
+    .panel {
+      background: rgba(255, 252, 248, 0.94);
+      border: 2px solid var(--oat-deep);
+      border-radius: 26px;
+      padding: 16px;
+      box-shadow: 0 8px 24px rgba(62, 47, 38, 0.05);
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .badge-count {
+      background: var(--oat);
+      color: var(--chestnut-soft);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .fabric-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .fabric-card {
+      background: #fff;
+      border: 2px solid var(--oat);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .fabric-card.selected {
+      border-color: var(--blush);
+      box-shadow: 0 6px 18px rgba(233, 126, 140, 0.2);
+    }
+
+    .fabric-thumb {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: var(--oat);
+      overflow: hidden;
+    }
+
+    .fabric-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .fabric-check {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      border: 2px solid var(--ink);
+      background: rgba(255, 255, 255, 0.94);
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .fabric-card.selected .fabric-check {
+      background: var(--blush);
+      color: #fff;
+    }
+
+    .fabric-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .fabric-material {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--blush-soft);
+      color: var(--chestnut);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .fabric-name {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 800;
+      word-break: break-word;
+    }
+
+    .fabric-meta {
+      font-size: 12px;
+      color: var(--chestnut-soft);
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    .fabric-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+
+    .fabric-actions .btn {
+      flex: 1;
+      justify-content: center;
+      padding: 7px 8px;
+      font-size: 12px;
+      border-radius: 12px;
+    }
+
+    .empty-box {
+      border: 2px dashed var(--oat-deep);
+      background: rgba(244, 234, 224, 0.45);
+      border-radius: 24px;
+      padding: 36px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .bamgyu-dropzone {
+      position: relative;
+      width: 148px;
+      height: 148px;
+      border-radius: 34px;
+      border: 3px solid var(--ink);
+      background: #FFF9F2;
+      box-shadow: 0 8px 0 var(--ink);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .bamgyu-dropzone.drag-over {
+      transform: scale(1.04);
+      box-shadow: 0 0 0 5px rgba(233, 126, 140, 0.35), 0 8px 0 var(--ink);
+    }
+
+    .bamgyu-dropzone img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .bamgyu-tag {
+      position: absolute;
+      right: -6px;
+      bottom: -6px;
+      background: var(--blush);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 2px solid var(--ink);
+    }
+
+    .sticker-controls {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .desk-sticky {
+      position: sticky;
+      top: 16px;
+    }
+
+    .swatch-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .swatch-item {
+      background: #fff;
+      border: 1.5px solid var(--oat-deep);
+      border-radius: 16px;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .swatch-item img {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: var(--oat);
+    }
+
+    .swatch-text {
+      min-width: 0;
+      font-size: 12px;
+    }
+
+    .swatch-text strong {
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .swatch-text span {
+      color: var(--chestnut-soft);
+      font-size: 11px;
+    }
+
+    .desk-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mobile-bar {
+      display: none;
+    }
+
+    @media (max-width: 960px) {
+      .mobile-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        position: fixed;
+        left: 12px;
+        right: 12px;
+        bottom: calc(10px + var(--safe-bottom));
+        z-index: 40;
+        background: rgba(255, 252, 248, 0.96);
+        backdrop-filter: blur(12px);
+        border: 2px solid var(--ink);
+        border-radius: 22px;
+        padding: 10px 14px;
+        box-shadow: 0 10px 26px rgba(23, 20, 18, 0.16);
+      }
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(23, 20, 18, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 480px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--cream);
+      border: 2px solid var(--ink);
+      border-radius: 28px;
+      padding: 20px;
+      box-shadow: 0 18px 40px rgba(23, 20, 18, 0.25);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--chestnut-soft);
+    }
+
+    .input, .select {
+      width: 100%;
+      border: 1.5px solid var(--oat-deep);
+      border-radius: 14px;
+      background: #fff;
+      color: var(--chestnut);
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .photo-preview {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 16px;
+      border: 1.5px dashed var(--oat-deep);
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+      color: var(--chestnut-soft);
+      font-size: 13px;
+    }
+
+    .photo-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(78px + var(--safe-bottom));
+      transform: translateX(-50%) translateY(16px);
+      z-index: 90;
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- Hidden File Inputs -->
+  <input id="fabricPhotoInput" type="file" accept="image/*" class="sr-file-input" />
+  <input id="bamgyuUploadInput" type="file" accept="image/*" class="sr-file-input" />
+  <input id="backupImportInput" type="file" accept=".json,application/json" class="sr-file-input" />
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-avatar" title="杋嘻布料库">
+          <img id="headerBamgyuImg" alt="杋嘻头像" />
+        </div>
+        <div>
+          <h1 class="brand-title">杋嘻布料库</h1>
+          <p class="brand-sub">按材质盘点布料与衬布 · 选布小桌一键导出给 AI</p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="openAddFabricBtn">+ 录入布料</button>
+        <button type="button" class="btn btn-soft" id="openPwaModalBtn">桌面安装 / 图标</button>
+        <button type="button" class="btn" id="exportBackupBtn">导出备份</button>
+        <button type="button" class="btn" id="importBackupBtn">导入备份</button>
+      </div>
+    </header>
+
+    <nav class="filter-wrap" id="categoryChips" aria-label="材质分类筛选"></nav>
+
+    <main class="grid-main">
+      <section class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">我的材质库</h2>
+          <span class="badge-count" id="fabricCountBadge">0 块</span>
+        </div>
+        <div id="fabricContainer"></div>
+      </section>
+
+      <aside class="panel desk-sticky desk-desktop">
+        <div class="panel-head">
+          <h2 class="panel-title">选布小桌</h2>
+          <span class="badge-count" id="selectedCountDesktop">已选 0</span>
+        </div>
+        <div id="deskContentDesktop"></div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Bar -->
+  <div class="mobile-bar">
+    <div>
+      <strong style="font-size:14px;">选布小桌</strong>
+      <span id="selectedCountMobile" style="font-size:12px;color:var(--chestnut-soft);margin-left:6px;">已选 0</span>
+    </div>
+    <div style="display:flex;gap:8px;">
+      <button type="button" class="btn" id="openMobileSheetBtn">查看</button>
+      <button type="button" class="btn btn-primary" id="copyListMobileBtn">导出清单</button>
+    </div>
+  </div>
+
+  <!-- Add / Edit Fabric Modal -->
+  <div class="modal-backdrop" id="fabricModal" role="dialog" aria-modal="true" aria-labelledby="fabricModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="fabricModalTitle">录入布料 / 衬布</h2>
+        <button type="button" class="btn" data-close="fabricModal">关闭</button>
+      </div>
+      <form id="fabricForm">
+        <div class="field">
+          <label>布料照片（自动压缩存入本地）</label>
+          <div class="photo-preview" id="fabricPhotoPreview">点击选择或拍照上传布料图</div>
+        </div>
+        <div class="field">
+          <label for="fabricNameInput">布料名称（选填，留空默认按材质显示）</label>
+          <input id="fabricNameInput" type="text" class="input" placeholder="例如：奶白格子、碎花边角料" />
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="fabricMaterialSelect">所属材质</label>
+            <select id="fabricMaterialSelect" class="select"></select>
+          </div>
+          <div class="field">
+            <label for="fabricCustomMaterialInput">自定义新材质（可选）</label>
+            <input id="fabricCustomMaterialInput" type="text" class="input" placeholder="填完自动加入分类" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="fabricSizeInput">尺寸 / 余量</label>
+            <input id="fabricSizeInput" type="text" class="input" placeholder="例如：50×70cm" />
+          </div>
+          <div class="field">
+            <label for="fabricFeelInput">手感 / 备注</label>
+            <input id="fabricFeelInput" type="text" class="input" placeholder="例如：偏硬挺、微弹" />
+          </div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px;">
+          <button type="button" class="btn" data-close="fabricModal">取消</button>
+          <button type="submit" class="btn btn-primary">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal (avoids native confirm()) -->
+  <div class="modal-backdrop" id="deleteModal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal-card" style="max-width:380px;">
+      <div class="modal-head">
+        <h2 id="deleteModalTitle">确认删除这块布料？</h2>
+        <button type="button" class="btn" data-close="deleteModal">关闭</button>
+      </div>
+      <p id="deleteModalDesc" style="margin:0 0 16px;font-size:13px;line-height:1.6;color:var(--chestnut-soft);">
+        删除后将同时移除布料记录、内嵌照片以及选布小桌中的勾选状态，且不可撤销。
+      </p>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button type="button" class="btn" data-close="deleteModal">保留</button>
+        <button type="button" class="btn btn-danger-solid" id="confirmDeleteBtn">确认删除</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PWA & Bamgyu Icon Modal -->
+  <div class="modal-backdrop" id="pwaModal" role="dialog" aria-modal="true" aria-labelledby="pwaModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="pwaModalTitle">桌面安装 &amp; 杋嘻图标</h2>
+        <button type="button" class="btn" data-close="pwaModal">关闭</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;background:#fff;border:1.5px solid var(--oat-deep);border-radius:20px;padding:12px;margin-bottom:14px;">
+        <div class="bamgyu-dropzone" id="modalBamgyuDropzone" style="width:92px;height:92px;border-radius:24px;box-shadow:0 5px 0 var(--ink);">
+          <img id="modalBamgyuImg" alt="杋嘻图标预览" />
+          <span class="bamgyu-tag">Bamgyu</span>
+        </div>
+        <div style="flex:1;min-width:0;">
+          <div style="font-size:14px;font-weight:800;margin-bottom:4px;">自定义杋嘻贴纸 / 桌面图标</div>
+          <div style="font-size:12px;color:var(--chestnut-soft);line-height:1.45;margin-bottom:8px;">
+            点击或拖入图片即可替换，并同步更新 iPhone 桌面图标清单。
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-soft" id="modalPickBamgyuBtn">换图</button>
+            <button type="button" class="btn" id="modalResetBamgyuBtn">恢复默认</button>
+          </div>
+        </div>
+      </div>
+      <div style="background:#fff;border:1.5px solid var(--oat-deep);border-radius:20px;padding:14px;font-size:13px;line-height:1.65;">
+        <strong>iPhone Safari 添加到主屏幕步骤：</strong>
+        <ol style="margin:6px 0 0;padding-left:18px;color:var(--chestnut-soft);">
+          <li>将本文件重命名为 <code>index.html</code> 并托管到 HTTPS 网址（如 GitHub Pages / Netlify）。</li>
+          <li>用 iPhone Safari 打开该网址。</li>
+          <li>点击底部「分享」→「添加到主屏幕」，即可全屏启动。</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Pairing Sheet Modal -->
+  <div class="modal-backdrop" id="mobileSheetModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>选布小桌</h2>
+        <button type="button" class="btn" data-close="mobileSheetModal">关闭</button>
+      </div>
+      <div id="deskContentMobile"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const DEFAULT_MATERIALS = [
+        "纯棉", "斜纹", "棉麻", "绗棉", "灯芯绒", "绒布",
+        "帆布", "520衬布", "树脂衬", "160g仿丝棉", "180g铺棉", "280g铺棉"
+      ];
+
+      const STORAGE_KEYS = {
+        fabrics: "bamgyu_fabrics_v1",
+        materials: "bamgyu_materials_v1",
+        bamgyuIcon: "bamgyu_custom_icon_v1"
+      };
+
+      const state = {
+        fabrics: [],
+        materials: [...DEFAULT_MATERIALS],
+        selectedIds: new Set(),
+        activeCategory: "全部",
+        editingId: null,
+        pendingDeleteId: null,
+        draftPhoto: "",
+        customBamgyuIcon: ""
+      };
+
+      function loadState() {
+        try {
+          const rawFabrics = JSON.parse(localStorage.getItem(STORAGE_KEYS.fabrics) || "[]");
+          if (Array.isArray(rawFabrics)) state.fabrics = rawFabrics;
+        } catch (e) {
+          state.fabrics = [];
+        }
+
+        try {
+          const rawMats = JSON.parse(localStorage.getItem(STORAGE_KEYS.materials) || "null");
+          if (Array.isArray(rawMats) && rawMats.length > 0) {
+            const merged = [...DEFAULT_MATERIALS];
+            rawMats.forEach((m) => {
+              const clean = String(m || "").trim();
+              if (clean && !merged.includes(clean)) merged.push(clean);
+            });
+            state.materials = merged;
+          }
+        } catch (e) {
+          state.materials = [...DEFAULT_MATERIALS];
+        }
+
+        try {
+          state.customBamgyuIcon = localStorage.getItem(STORAGE_KEYS.bamgyuIcon) || "";
+        } catch (e) {
+          state.customBamgyuIcon = "";
+        }
+      }
+
+      function saveFabrics() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.fabrics, JSON.stringify(state.fabrics));
+        } catch (e) {
+          showToast("存储空间不足，建议先导出 JSON 备份");
+        }
+      }
+
+      function saveMaterials() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.materials, JSON.stringify(state.materials));
+        } catch (e) {}
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById("toast");
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => toast.classList.remove("show"), 2200);
+      }
+
+      function renderBamgyuCanvas(size, variant) {
+        const canvas = document.createElement("canvas");
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext("2d");
+        const s = size / 256;
+
+        ctx.fillStyle = "#FFF8F0";
+        ctx.fillRect(0, 0, size, size);
+
+        ctx.fillStyle = "rgba(180, 145, 120, 0.25)";
+        for (let y = 18; y < size; y += 26) {
+          for (let x = 18; x < size; x += 26) {
+            ctx.beginPath();
+            ctx.arc(x, y, Math.max(1.2, 1.8 * s), 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        ctx.save();
+        ctx.scale(s, s);
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+
+        ctx.fillStyle = "rgba(122, 101, 87, 0.24)";
+        ctx.beginPath();
+        ctx.ellipse(128, 224, 58, 12, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#D4A37F";
+        ctx.strokeStyle = "#171412";
+        ctx.lineWidth = 8;
+        ctx.beginPath();
+        ctx.roundRect(84, 144, 88, 74, 34);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#E96E7E";
+        ctx.beginPath();
+        ctx.moveTo(128, 202);
+        ctx.bezierCurveTo(100, 186, 98, 162, 114, 160);
+        ctx.bezierCurveTo(122, 159, 126, 165, 128, 170);
+        ctx.bezierCurveTo(130, 165, 134, 159, 142, 160);
+        ctx.bezierCurveTo(158, 162, 156, 186, 128, 202);
+        ctx.fill();
+        ctx.stroke();
+
+        [[82, 74, -0.35], [174, 74, 0.35]].forEach(([ex, ey, rot]) => {
+          ctx.save();
+          ctx.translate(ex, ey);
+          ctx.rotate(rot);
+          ctx.fillStyle = "#C68F68";
+          ctx.strokeStyle = "#171412";
+          ctx.lineWidth = 7;
+          ctx.beginPath();
+          ctx.arc(0, 0, 22, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = "#7D4A32";
+          ctx.beginPath();
+          ctx.arc(0, 2, 10, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+
+        ctx.fillStyle = "#FFFDF9";
+        ctx.strokeStyle = "#171412";
+        ctx.lineWidth = 8;
+        ctx.beginPath();
+        const puffs = [
+          [128, 106, 58], [76, 112, 34], [180, 112, 34],
+          [88, 72, 30], [168, 72, 30], [128, 56, 28], [142, 50, 15]
+        ];
+        puffs.forEach(([px, py, pr]) => {
+          ctx.moveTo(px + pr, py);
+          ctx.arc(px, py, pr, 0, Math.PI * 2);
+        });
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(128, 108, 62, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#171412";
+        ctx.beginPath();
+        ctx.ellipse(106, 108, 8, 11, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (variant === "wink") {
+          ctx.lineWidth = 6;
+          ctx.beginPath();
+          ctx.arc(150, 108, 10, 0.15 * Math.PI, 0.85 * Math.PI);
+          ctx.stroke();
+        } else {
+          ctx.beginPath();
+          ctx.ellipse(150, 108, 8, 11, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.beginPath();
+        ctx.ellipse(128, 122, 9, 6, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#E96E7E";
+        ctx.beginPath();
+        ctx.moveTo(118, 134);
+        ctx.quadraticCurveTo(128, 154, 138, 134);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.strokeStyle = "#F27486";
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.moveTo(154, 131);
+        ctx.lineTo(166, 125);
+        ctx.lineTo(174, 135);
+        ctx.lineTo(186, 128);
+        ctx.stroke();
+
+        ctx.restore();
+        return canvas.toDataURL("image/png");
+      }
+
+      function getActiveBamgyuUrl(variant) {
+        if (state.customBamgyuIcon) return state.customBamgyuIcon;
+        return renderBamgyuCanvas(256, variant || "wave");
+      }
+
+      function syncPwaIconsAndManifest() {
+        const icon180 = state.customBamgyuIcon || renderBamgyuCanvas(180, "wave");
+        const icon192 = state.customBamgyuIcon || renderBamgyuCanvas(192, "wave");
+        const icon512 = state.customBamgyuIcon || renderBamgyuCanvas(512, "wave");
+
+        const appleLink = document.getElementById("appleTouchIconLink");
+        if (appleLink) appleLink.href = icon180;
+
+        const manifestObj = {
+          name: "杋嘻布料库",
+          short_name: "杋嘻布料库",
+          start_url: "./",
+          display: "standalone",
+          background_color: "#FDF8F2",
+          theme_color: "#F7EFE6",
+          icons: [
+            { src: icon192, sizes: "192x192", type: "image/png" },
+            { src: icon512, sizes: "512x512", type: "image/png" }
+          ]
+        };
+
+        const manifestLink = document.getElementById("manifestLink");
+        if (manifestLink) {
+          if (manifestLink._blobUrl) URL.revokeObjectURL(manifestLink._blobUrl);
+          const blob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+          const url = URL.createObjectURL(blob);
+          manifestLink._blobUrl = url;
+          manifestLink.href = url;
+        }
+      }
+
+      function applyBamgyuImages() {
+        const url = getActiveBamgyuUrl("wave");
+        document.getElementById("headerBamgyuImg").src = url;
+        const modalImg = document.getElementById("modalBamgyuImg");
+        if (modalImg) modalImg.src = url;
+        syncPwaIconsAndManifest();
+      }
+
+      function compressImageFile(file, maxDim, quality) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+              let w = img.width;
+              let h = img.height;
+              if (w > maxDim || h > maxDim) {
+                if (w >= h) {
+                  h = Math.round((h * maxDim) / w);
+                  w = maxDim;
+                } else {
+                  w = Math.round((w * maxDim) / h);
+                  h = maxDim;
+                }
+              }
+              const canvas = document.createElement("canvas");
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext("2d");
+              ctx.drawImage(img, 0, 0, w, h);
+              resolve(canvas.toDataURL("image/jpeg", quality));
+            };
+            img.onerror = reject;
+            img.src = String(reader.result || "");
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      async function setCustomBamgyuFromFile(file) {
+        if (!file || !file.type.startsWith("image/")) {
+          showToast("请选择图片文件");
+          return;
+        }
+        try {
+          const dataUrl = await compressImageFile(file, 512, 0.86);
+          state.customBamgyuIcon = dataUrl;
+          localStorage.setItem(STORAGE_KEYS.bamgyuIcon, dataUrl);
+          applyBamgyuImages();
+          renderFabrics();
+          showToast("已更新杋嘻贴纸与桌面图标");
+        } catch (e) {
+          showToast("图片处理失败，请换一张试试");
+        }
+      }
+
+      function resetBamgyuIcon() {
+        state.customBamgyuIcon = "";
+        try { localStorage.removeItem(STORAGE_KEYS.bamgyuIcon); } catch (e) {}
+        applyBamgyuImages();
+        renderFabrics();
+        showToast("已恢复默认重绘版杋嘻");
+      }
+
+      function bindBamgyuDropzone(el) {
+        if (!el || el.dataset.bound === "1") return;
+        el.dataset.bound = "1";
+        el.addEventListener("click", () => {
+          document.getElementById("bamgyuUploadInput").click();
+        });
+        el.addEventListener("dragover", (e) => {
+          e.preventDefault();
+          el.classList.add("drag-over");
+        });
+        el.addEventListener("dragleave", () => el.classList.remove("drag-over"));
+        el.addEventListener("drop", (e) => {
+          e.preventDefault();
+          el.classList.remove("drag-over");
+          const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+          if (file) setCustomBamgyuFromFile(file);
+        });
+      }
+
+      function renderChips() {
+        const wrap = document.getElementById("categoryChips");
+        wrap.innerHTML = "";
+        const categories = ["全部", ...state.materials];
+        categories.forEach((cat) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "chip" + (state.activeCategory === cat ? " active" : "");
+          btn.textContent = cat;
+          btn.addEventListener("click", () => {
+            state.activeCategory = cat;
+            renderChips();
+            renderFabrics();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function renderMaterialSelect() {
+        const sel = document.getElementById("fabricMaterialSelect");
+        sel.innerHTML = "";
+        state.materials.forEach((mat) => {
+          const opt = document.createElement("option");
+          opt.value = mat;
+          opt.textContent = mat;
+          sel.appendChild(opt);
+        });
+      }
+
+      function openDeleteModal(item) {
+        state.pendingDeleteId = item.id;
+        const label = item.name || item.material || "未命名布料";
+        document.getElementById("deleteModalDesc").textContent =
+          `确定删除「${label}」吗？将同时移除该布料记录、内嵌照片以及选布小桌中的勾选状态。`;
+        openModal("deleteModal");
+      }
+
+      function confirmDeleteFabric() {
+        if (!state.pendingDeleteId) return;
+        const targetId = state.pendingDeleteId;
+        state.fabrics = state.fabrics.filter((f) => f.id !== targetId);
+        state.selectedIds.delete(targetId);
+        state.pendingDeleteId = null;
+        saveFabrics();
+        renderFabrics();
+        renderDesk();
+        closeModal("deleteModal");
+        showToast("已删除该布料");
+      }
+
+      function renderFabrics() {
+        const container = document.getElementById("fabricContainer");
+        const badge = document.getElementById("fabricCountBadge");
+
+        const filtered = state.activeCategory === "全部"
+          ? state.fabrics
+          : state.fabrics.filter((f) => f.material === state.activeCategory);
+
+        badge.textContent = `${filtered.length} 块`;
+
+        if (filtered.length === 0) {
+          container.innerHTML = "";
+          const box = document.createElement("div");
+          box.className = "empty-box";
+
+          const dropzone = document.createElement("div");
+          dropzone.className = "bamgyu-dropzone";
+          dropzone.title = "点击或拖拽替换杋嘻贴纸";
+          const img = document.createElement("img");
+          img.src = getActiveBamgyuUrl("wink");
+          img.alt = "杋嘻贴纸";
+          const tag = document.createElement("span");
+          tag.className = "bamgyu-tag";
+          tag.textContent = "Bamgyu";
+          dropzone.append(img, tag);
+          bindBamgyuDropzone(dropzone);
+
+          const controls = document.createElement("div");
+          controls.className = "sticker-controls";
+          const pickBtn = document.createElement("button");
+          pickBtn.type = "button";
+          pickBtn.className = "btn btn-soft";
+          pickBtn.textContent = "换图";
+          pickBtn.addEventListener("click", () => document.getElementById("bamgyuUploadInput").click());
+
+          const resetBtn = document.createElement("button");
+          resetBtn.type = "button";
+          resetBtn.className = "btn";
+          resetBtn.textContent = "恢复默认";
+          resetBtn.addEventListener("click", resetBamgyuIcon);
+          controls.append(pickBtn, resetBtn);
+
+          const title = document.createElement("h3");
+          title.style.margin = "4px 0 0";
+          title.style.fontSize = "16px";
+          title.textContent = state.fabrics.length === 0 ? "杋嘻的布料箱还是空的" : "这个分类还没有布料";
+
+          const desc = document.createElement("p");
+          desc.style.margin = "0";
+          desc.style.fontSize = "13px";
+          desc.style.color = "var(--chestnut-soft)";
+          desc.style.maxWidth = "340px";
+          desc.textContent = "拍照或选图录入布料与衬布，勾选到右侧选布小桌后一键导出清单发给 AI 推荐教程。";
+
+          const addBtn = document.createElement("button");
+          addBtn.type = "button";
+          addBtn.className = "btn btn-primary";
+          addBtn.textContent = "+ 拍下第一块布布";
+          addBtn.addEventListener("click", () => openFabricModal(null));
+
+          box.append(dropzone, controls, title, desc, addBtn);
+          container.appendChild(box);
+          return;
+        }
+
+        const grid = document.createElement("div");
+        grid.className = "fabric-grid";
+
+        filtered.forEach((item) => {
+          const isSelected = state.selectedIds.has(item.id);
+          const card = document.createElement("article");
+          card.className = "fabric-card" + (isSelected ? " selected" : "");
+
+          const thumb = document.createElement("div");
+          thumb.className = "fabric-thumb";
+          const img = document.createElement("img");
+          img.src = item.photo || getActiveBamgyuUrl("wave");
+          img.alt = item.name || item.material || "未命名";
+
+          const check = document.createElement("button");
+          check.type = "button";
+          check.className = "fabric-check";
+          check.textContent = isSelected ? "✓" : "";
+          check.setAttribute("aria-label", "加入选布小桌");
+          check.addEventListener("click", () => {
+            if (state.selectedIds.has(item.id)) state.selectedIds.delete(item.id);
+            else state.selectedIds.add(item.id);
+            renderFabrics();
+            renderDesk();
+          });
+
+          thumb.append(img, check);
+
+          const body = document.createElement("div");
+          body.className = "fabric-body";
+
+          const matTag = document.createElement("span");
+          matTag.className = "fabric-material";
+          matTag.textContent = item.material || "未命名";
+
+          const nameEl = document.createElement("h3");
+          nameEl.className = "fabric-name";
+          nameEl.textContent = item.name || item.material || "未命名";
+
+          const metaEl = document.createElement("div");
+          metaEl.className = "fabric-meta";
+          const metaParts = [item.size, item.feel].filter(Boolean);
+          metaEl.textContent = metaParts.join(" · ") || "暂无尺寸/手感备注";
+
+          const actions = document.createElement("div");
+          actions.className = "fabric-actions";
+
+          const editBtn = document.createElement("button");
+          editBtn.type = "button";
+          editBtn.className = "btn";
+          editBtn.textContent = "编辑";
+          editBtn.addEventListener("click", () => openFabricModal(item));
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn btn-danger";
+          delBtn.textContent = "删除";
+          delBtn.addEventListener("click", () => openDeleteModal(item));
+
+          actions.append(editBtn, delBtn);
+          body.append(matTag, nameEl, metaEl, actions);
+          card.append(thumb, body);
+          grid.appendChild(card);
+        });
+
+        container.appendChild(grid);
+      }
+
+      function buildDeskNode() {
+        const chosen = state.fabrics.filter((f) => state.selectedIds.has(f.id));
+        const wrapper = document.createElement("div");
+
+        if (chosen.length === 0) {
+          const p = document.createElement("p");
+          p.style.fontSize = "13px";
+          p.style.color = "var(--chestnut-soft)";
+          p.style.margin = "0 0 12px";
+          p.textContent = "在左侧勾选布料或衬布，即可在这里并排拼色对比并导出清单。";
+          wrapper.appendChild(p);
+          return wrapper;
+        }
+
+        const strip = document.createElement("div");
+        strip.className = "swatch-strip";
+        chosen.forEach((item) => {
+          const cell = document.createElement("div");
+          cell.className = "swatch-item";
+          const img = document.createElement("img");
+          img.src = item.photo || getActiveBamgyuUrl("wave");
+          img.alt = item.name || item.material || "未命名";
+          const txt = document.createElement("div");
+          txt.className = "swatch-text";
+          const strong = document.createElement("strong");
+          strong.textContent = item.name || item.material || "未命名";
+          const span = document.createElement("span");
+          span.textContent = item.material || "";
+          txt.append(strong, span);
+          cell.append(img, txt);
+          strip.appendChild(cell);
+        });
+        wrapper.appendChild(strip);
+
+        const actions = document.createElement("div");
+        actions.className = "desk-actions";
+
+        const copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.className = "btn btn-primary";
+        copyBtn.textContent = "导出材质清单（发给 AI）";
+        copyBtn.addEventListener("click", copySelectedList);
+
+        const clearBtn = document.createElement("button");
+        clearBtn.type = "button";
+        clearBtn.className = "btn";
+        clearBtn.textContent = "清空已选";
+        clearBtn.addEventListener("click", () => {
+          state.selectedIds.clear();
+          renderFabrics();
+          renderDesk();
+        });
+
+        actions.append(copyBtn, clearBtn);
+        wrapper.appendChild(actions);
+        return wrapper;
+      }
+
+      function renderDesk() {
+        const count = state.selectedIds.size;
+        document.getElementById("selectedCountDesktop").textContent = `已选 ${count}`;
+        document.getElementById("selectedCountMobile").textContent = `已选 ${count}`;
+
+        const dBox = document.getElementById("deskContentDesktop");
+        const mBox = document.getElementById("deskContentMobile");
+        dBox.innerHTML = "";
+        mBox.innerHTML = "";
+        dBox.appendChild(buildDeskNode());
+        mBox.appendChild(buildDeskNode());
+      }
+
+      function copySelectedList() {
+        const chosen = state.fabrics.filter((f) => state.selectedIds.has(f.id));
+        if (chosen.length === 0) {
+          showToast("先勾选几块布料再导出吧");
+          return;
+        }
+        const lines = [
+          "我是手工新手，手头选了以下布料/衬布，请帮我推荐适合做的作品和教程方向：",
+          ...chosen.map((f, i) => {
+            const label = f.name || f.material || "未命名";
+            const extra = [f.material, f.size, f.feel].filter(Boolean).join(" / ");
+            return `${i + 1}. ${label}（${extra}）`;
+          })
+        ];
+        const text = lines.join("\n");
+
+        const fallbackCopy = () => {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); showToast("已复制材质清单"); } catch (e) { showToast("复制失败"); }
+          document.body.removeChild(ta);
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast("已复制材质清单")).catch(fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+      }
+
+      function openFabricModal(item) {
+        renderMaterialSelect();
+        state.editingId = item ? item.id : null;
+        state.draftPhoto = item ? (item.photo || "") : "";
+
+        document.getElementById("fabricModalTitle").textContent = item ? "编辑布料 / 衬布" : "录入布料 / 衬布";
+        document.getElementById("fabricNameInput").value = item ? (item.name || "") : "";
+        document.getElementById("fabricMaterialSelect").value = item ? (item.material || state.materials[0]) : state.materials[0];
+        document.getElementById("fabricCustomMaterialInput").value = "";
+        document.getElementById("fabricSizeInput").value = item ? (item.size || "") : "";
+        document.getElementById("fabricFeelInput").value = item ? (item.feel || "") : "";
+
+        const preview = document.getElementById("fabricPhotoPreview");
+        preview.innerHTML = "";
+        if (state.draftPhoto) {
+          const img = document.createElement("img");
+          img.src = state.draftPhoto;
+          img.alt = "预览图";
+          preview.appendChild(img);
+        } else {
+          preview.textContent = "点击选择或拍照上传布料图";
+        }
+
+        openModal("fabricModal");
+      }
+
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add("open");
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove("open");
+      }
+
+      function exportBackup() {
+        const payload = {
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          materials: state.materials,
+          fabrics: state.fabrics
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `bamgyu-fabrics-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("已导出 JSON 备份");
+      }
+
+      function bindEvents() {
+        document.getElementById("openAddFabricBtn").addEventListener("click", () => openFabricModal(null));
+        document.getElementById("openPwaModalBtn").addEventListener("click", () => {
+          applyBamgyuImages();
+          bindBamgyuDropzone(document.getElementById("modalBamgyuDropzone"));
+          openModal("pwaModal");
+        });
+        document.getElementById("openMobileSheetBtn").addEventListener("click", () => openModal("mobileSheetModal"));
+        document.getElementById("copyListMobileBtn").addEventListener("click", copySelectedList);
+        document.getElementById("exportBackupBtn").addEventListener("click", exportBackup);
+        document.getElementById("importBackupBtn").addEventListener("click", () => {
+          document.getElementById("backupImportInput").click();
+        });
+        document.getElementById("confirmDeleteBtn").addEventListener("click", confirmDeleteFabric);
+
+        document.getElementById("modalPickBamgyuBtn").addEventListener("click", () => {
+          document.getElementById("bamgyuUploadInput").click();
+        });
+        document.getElementById("modalResetBamgyuBtn").addEventListener("click", resetBamgyuIcon);
+
+        document.getElementById("bamgyuUploadInput").addEventListener("change", (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (file) setCustomBamgyuFromFile(file);
+          e.target.value = "";
+        });
+
+        document.getElementById("fabricPhotoPreview").addEventListener("click", () => {
+          document.getElementById("fabricPhotoInput").click();
+        });
+
+        document.getElementById("fabricPhotoInput").addEventListener("change", async (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          try {
+            const compressed = await compressImageFile(file, 900, 0.82);
+            state.draftPhoto = compressed;
+            const preview = document.getElementById("fabricPhotoPreview");
+            preview.innerHTML = "";
+            const img = document.createElement("img");
+            img.src = compressed;
+            img.alt = "预览图";
+            preview.appendChild(img);
+          } catch (err) {
+            showToast("图片读取失败");
+          }
+          e.target.value = "";
+        });
+
+        document.getElementById("fabricForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const customMat = document.getElementById("fabricCustomMaterialInput").value.trim();
+          let material = document.getElementById("fabricMaterialSelect").value;
+          if (customMat) {
+            if (!state.materials.includes(customMat)) {
+              state.materials.push(customMat);
+              saveMaterials();
+            }
+            material = customMat;
+          }
+
+          const record = {
+            id: state.editingId || ("f_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7)),
+            name: document.getElementById("fabricNameInput").value.trim(),
+            material,
+            size: document.getElementById("fabricSizeInput").value.trim(),
+            feel: document.getElementById("fabricFeelInput").value.trim(),
+            photo: state.draftPhoto
+          };
+
+          if (state.editingId) {
+            state.fabrics = state.fabrics.map((f) => (f.id === state.editingId ? record : f));
+          } else {
+            state.fabrics.unshift(record);
+          }
+
+          saveFabrics();
+          renderChips();
+          renderFabrics();
+          renderDesk();
+          closeModal("fabricModal");
+          showToast("已保存布料");
+        });
+
+        document.getElementById("backupImportInput").addEventListener("change", (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const data = JSON.parse(String(reader.result || "{}"));
+              if (Array.isArray(data.materials)) {
+                const merged = [...DEFAULT_MATERIALS];
+                data.materials.forEach((m) => {
+                  const clean = String(m || "").trim();
+                  if (clean && !merged.includes(clean)) merged.push(clean);
+                });
+                state.materials = merged;
+                saveMaterials();
+              }
+              if (Array.isArray(data.fabrics)) {
+                state.fabrics = data.fabrics;
+                saveFabrics();
+              }
+              state.selectedIds.clear();
+              renderChips();
+              renderFabrics();
+              renderDesk();
+              showToast("备份导入成功");
+            } catch (err) {
+              showToast("备份文件格式无效");
+            }
+          };
+          reader.readAsText(file);
+          e.target.value = "";
+        });
+
+        document.querySelectorAll("[data-close]").forEach((btn) => {
+          btn.addEventListener("click", () => closeModal(btn.getAttribute("data-close")));
+        });
+
+        document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
+          backdrop.addEventListener("click", (e) => {
+            if (e.target === backdrop) backdrop.classList.remove("open");
+          });
+        });
+      }
+
+      loadState();
+      applyBamgyuImages();
+      renderChips();
+      renderFabrics();
+      renderDesk();
+      bindEvents();
+    })();
+  </script>
+</body>
+</html>
